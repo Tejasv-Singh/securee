@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A2A Transport Visualization</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;600;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header class="app-header">
+        <h1><span class="highlight">A2A</span> Transport Layer</h1>
+        <div class="header-controls">
+            <button id="run-demo-btn" class="demo-btn">Run Demo</button>
+            <div class="status-indicator">
+                <span class="dot live"></span>
+                <span class="status-text">Network Observing</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <!-- Agent A Panel -->
+        <section class="panel agent-panel" id="agent-a-panel">
+            <div class="panel-header">
+                <h2>Buyer Agent</h2>
+                <span class="badge offline" id="status-a">Offline</span>
+            </div>
+            <div class="code-window">
+                <div class="window-header">
+                    <span>intent_schema.json</span>
+                </div>
+                <pre><code id="log-a">Waiting for initialization...</code></pre>
+            </div>
+        </section>
+
+        <!-- Transport Layer (Middle) -->
+        <section class="panel network-panel">
+            <div class="panel-header glass">
+                <h2>Encrypted Transport</h2>
+                <span class="tech-stack">AES-256-GCM + WSS</span>
+            </div>
+            <div class="network-stream" id="network-stream">
+                <!-- Packets will flow here -->
+            </div>
+        </section>
+
+        <!-- Agent B Panel -->
+        <section class="panel agent-panel" id="agent-b-panel">
+            <div class="panel-header">
+                <h2>Seller Agent</h2>
+                <span class="badge offline" id="status-b">Offline</span>
+            </div>
+            <div class="code-window">
+                <div class="window-header">
+                    <span>processed_intent.json</span>
+                </div>
+                <pre><code id="log-b">Waiting for initialization...</code></pre>
+            </div>
+        </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
