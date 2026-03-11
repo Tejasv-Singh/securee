@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Secure Mobile Node</title>
+    <link rel="stylesheet" href="mobile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Auth Screen -->
+        <div id="auth-screen" class="screen active">
+            <div class="glass-card">
+                <div class="logo-container">
+                    <div class="shield-icon">🛡️</div>
+                    <h1>Secure Node</h1>
+                </div>
+                <p class="subtitle">Enter your credentials to connect</p>
+                <div class="input-group">
+                    <input type="text" id="username" placeholder="Username">
+                </div>
+                <div class="input-group">
+                    <input type="email" id="email" placeholder="Email">
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Password">
+                </div>
+                <!-- Simulating login since we need an existing user for the backend -->
+                <button id="connect-btn" class="primary-btn">Generate Keys & Connect</button>
+                <button id="login-btn" class="secondary-btn">Login</button>
+
+                <div id="auth-status" class="status-message"></div>
+            </div>
+        </div>
+
+        <!-- Chat Screen -->
+        <div id="chat-screen" class="screen">
+            <header class="chat-header glass">
+                <div class="contact-info">
+                    <div class="avatar">👤</div>
+                    <div class="details">
+                        <h2>Global Channel</h2>
+                        <span id="connection-status" class="status indicator online">Connected (Secure)</span>
+                    </div>
+                </div>
+                <div class="trust-indicator" id="trust-indicator">
+                    <div class="trust-score">Trust: 100%</div>
+                    <div class="trust-bar">
+                        <div class="trust-fill" id="trust-fill"></div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="messages-container" id="messages">
+                <!-- Messages will appear here -->
+                <div class="message system">Cryptographic tunnel established.</div>
+            </div>
+
+            <footer class="chat-input-area glass">
+                <div class="ttl-selector">
+                    <select id="ttl-select">
+                        <option value="0">Off (Keep)</option>
+                        <option value="5">5 Sec TTL</option>
+                        <option value="60">1 Min TTL</option>
+                        <option value="300">5 Min TTL</option>
+                    </select>
+                </div>
+                <div class="input-wrapper">
+                    <input type="text" id="message-input" placeholder="Secure message...">
+                    <button id="send-btn" class="send-btn">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                        </svg>
+                    </button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Dependencies -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/libsodium-core.js"></script>
+    <script src="/libsodium.js"></script>
+    <script src="mobile.js"></script>
+</body>
+
+</html>
