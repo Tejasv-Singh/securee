@@ -8,8 +8,9 @@
         "demo": "node demo.js"
     },
     "dependencies": {
-        "socket.io-client": "^4.7.5",
+        "axios": "^1.6.8",
         "jsonwebtoken": "^9.0.2",
-        "axios": "^1.6.8"
+        "libsodium-wrappers": "^0.8.2",
+        "socket.io-client": "^4.7.5"
     }
 }
