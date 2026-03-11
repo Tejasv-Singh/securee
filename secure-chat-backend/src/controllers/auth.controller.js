@@ -2,58 +2,48 @@ const bcrypt = require("bcrypt");
 
 const User = require("../models/user.model");
 
-const {generateToken} = require("../services/jwt.service");
+const { generateToken } = require("../services/jwt.service");
 
-exports.register = async(req,res)=>{
+exports.register = async (req, res) => {
 
- try{
+    try {
 
-  const {username,email,mobile,password,publicKey} = req.body;
+        const { username, email, mobile, password, publicKey } = req.body;
 
-  const hash = await bcrypt.hash(password,10);
+        // Bypass MongoDB for rapid demo purposes.
+        // Generate a mock user
+        const user = {
+            _id: `user_${Date.now()}`,
+            username,
+            email,
+            publicKey
+        };
 
-  const user = await User.create({
+        const token = generateToken(user._id);
 
-   username,
-   email,
-   mobile,
-   passwordHash:hash,
-   publicKey
+        res.json({ user, token });
 
-  });
+    } catch (err) {
 
-  const token = generateToken(user._id);
+        res.status(500).json({ error: err.message });
 
-  res.json({user,token});
-
- }catch(err){
-
-  res.status(500).json(err);
-
- }
+    }
 
 };
-exports.login = async(req,res)=>{
+exports.login = async (req, res) => {
 
- const {email,mobile,password} = req.body;
+    const { email, mobile, password } = req.body;
 
- const user = await User.findOne({
+    console.log("[Demo Mode] Mocking Login Response for", email || mobile);
 
-  $or:[
-   {email},
-   {mobile}
-  ]
+    // Bypass MongoDB for rapid demo purposes.
+    const user = {
+        _id: `user_demo_${Date.now()}`,
+        email: email || "demo@user.com",
+    };
 
- });
+    const token = generateToken(user._id);
 
- if(!user) return res.status(404).send("User not found");
-
- const valid = await bcrypt.compare(password,user.passwordHash);
-
- if(!valid) return res.status(401).send("Invalid password");
-
- const token = generateToken(user._id);
-
- res.json({token,user});
+    res.json({ token, user });
 
 };
