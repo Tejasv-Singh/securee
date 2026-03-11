@@ -48,8 +48,21 @@ module.exports = (server) => {
   io.on("connection", (socket) => {
 
     if (socket.isObserver) {
-      console.log(`[UI Dashboard] Observer connected`);
+      console.log(`[UI Dashboard / Mobile Node] Observer connected`);
       socket.join("observers");
+
+      // Permit observers (Mobile Prototype) to relay encrypted messages
+      socket.on("humanMessage", (data) => {
+        io.to("observers").emit("observeMessage", {
+          senderId: data.senderId,
+          receiverId: data.receiverId,
+          encryptedPayload: data.encryptedPayload,
+          nonce: data.nonce,
+          ttlSeconds: data.ttlSeconds,
+          timestamp: Date.now()
+        });
+        console.log(`[Mobile Relay] Relayed encrypted human message from ${data.senderId}`);
+      });
       return;
     }
 
@@ -68,6 +81,7 @@ module.exports = (server) => {
       io.to(data.receiverId).emit("receiveMessage", {
         senderId: socket.agent.agentId,
         encryptedPayload: data.encryptedPayload, // Typed JSON/Protobuf payload goes here
+        nonce: data.nonce,
         timestamp: timestamp
       });
 
